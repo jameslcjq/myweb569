@@ -7,6 +7,7 @@ const localQuick = (id: string) => '/工具与入口/在线工具/' + id + '/';
 const quick = [
   {title:'PDF 转 Word',url:localQuick('pdf-to-word'),badge:'DOCX'},
   {title:'PDF 转 Excel',url:localQuick('pdf-to-excel'),badge:'XLSX'},
+  {title:'扫描表格转 Excel',url:'https://table.hujiuxi.top/',badge:'图片 / PDF · OCR'},
   {title:'PDF 转 PPT',url:localQuick('pdf-to-ppt'),badge:'PPTX'},
   {title:'图片压缩',url:'https://mazanoke.hujiuxi.top/',badge:'本机处理'},
   {title:'PDF 合并',url:'https://pdf.hujiuxi.top/merge',badge:'合并文档'},
@@ -24,13 +25,14 @@ const subgroups = [
   ...other.pdfGroups.map(g=>({title:'PDF · '+g.title,subtitle:'打开对应的原版操作页',items:g.items})),
   {title:'图片压缩与格式调整',subtitle:'无需上传到服务端',items:[{title:'Mazanoke 图片压缩与尺寸/格式设置',url:'https://mazanoke.hujiuxi.top/'}]},
   ...order.map(([id,title])=>({title,subtitle:'浏览器本地处理 · Omni Tools',items:catalog.groups[id].map(t=>({title:t.title,url:base+t.path,en:t.en}))})),
-  {title:'个人文档管理',subtitle:'Paperless · 必须登录并按现有权限访问',items:other.paperless}
+  {title:'个人文档管理',subtitle:'Paperless · 必须登录并按现有权限访问',items:other.paperless},
+  {title:'扫描表格识别',subtitle:'图片 / 扫描 PDF 上传 · 识别后下载 Excel · 结果须复核',items:[{title:'PP-TableMagic 表格识别转 Excel',url:'https://table.hujiuxi.top/',en:'XLSX'}]}
 ];
 const groups = [
   {title:'PDF 与 Office 文档',sections:[0,1,2,3,4,8]},
   {title:'图片与格式处理',sections:[5,6,7,9,10]},
   {title:'文本与列表工具',sections:[11,15]},
-  {title:'表格与数据工具',sections:[12,13,14]},
+  {title:'表格与数据工具',sections:[21,12,13,14]},
   {title:'数字与时间工具',sections:[16,17]},
   {title:'音频与视频工具',sections:[18,19]},
   {title:'个人文档管理',sections:[20]}
@@ -53,7 +55,7 @@ const groups = [
       </div>)}
     </details>)}
   </div>
-  <p class="tool-nav-original">原版工具：<a href="https://mazanoke.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Mazanoke</a> · <a href="https://tools.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Omni Tools</a> · <a href="https://pdf.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Stirling-PDF</a> · <a href="https://paperless.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Paperless-ngx</a></p>
+  <p class="tool-nav-original">原版工具：<a href="https://mazanoke.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Mazanoke</a> · <a href="https://tools.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Omni Tools</a> · <a href="https://pdf.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Stirling-PDF</a> · <a href="https://paperless.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Paperless-ngx</a> · <a href="https://table.hujiuxi.top/" target="_blank" rel="noopener noreferrer">PP-TableMagic</a></p>
 </section>
 <style>
   .tool-nav-caption,.tool-nav-original {font-size:.85rem;color:var(--sl-color-gray-3);}
