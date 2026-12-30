@@ -1,0 +1,61 @@
+---
+title: 远程控制与文件同步工具：老九远程设备管理
+description: 面向学校和多网点办公场景的 Windows 远程设备管理软件，集成了 EasyTier 虚拟内网组网、RustDesk 同屏远控、原生 RDP 桌面、NanoKVM 硬件控屏与 Syncthing 文件夹双向同步。
+sidebar:
+  label: 老九远程设备管理
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import FloatingContact from '../../../components/FloatingContact.astro';
+
+<FloatingContact />
+
+**老九远程设备管理**是一款面向多网点电脑运维与日常跨机办公的 Windows 桌面软件。它把组网、远程桌面、硬件 KVM 画面和文件夹自动同步整合到一个客户端里，一套安装包同时具备主控与被控能力。
+
+## 适合哪些场景
+
+- 需要在办公室、家里或不同学校之间远程维护多台 Windows 电脑。
+- 需要配合 NanoKVM 硬件设备实现开机 BIOS 级控屏、故障应急和虚拟内网直连。
+- 需要在两台或多台电脑之间（或电脑与 KVM 之间）稳定自动同步工作文件夹。
+- 希望按网点隔离访问权限，同网点设备与管理员可互访，其他网段默认拦截。
+
+## 核心功能
+
+### 1. 一键组网与自动发现
+
+- 内置 EasyTier 虚拟内网组件，自动发现同网段在线电脑与硬件 KVM。
+- 支持同 `/24` 网段配对与 Windows 零信任防火墙隔离，仅放行管理员网段与同网点设备。
+- 自动兼容本机已安装的 EasyTier、RustDesk 和 Syncthing，避免重复启动冲突。
+
+### 2. 三种远程控制方式
+
+- **同屏远控（RustDesk）**：内网直连优先、云端中转兜底，不锁屏同屏操作并支持双栏文件传输。
+- **原生 RDP 桌面**：内嵌 Windows 远程桌面，适合流畅办公操作。
+- **硬件 KVM 画面**：内嵌 NanoKVM 控制台，支持开机画面、系统重装和离线应急。
+
+### 3. 点对点文件夹自动同步
+
+- 内置 Syncthing 同步引擎，支持 **电脑 ↔ 电脑**、**电脑 ↔ KVM** 以及多节点双向同步。
+- 支持在客户端内直接发起双向配对，对端弹窗确认即可开始同步，无需手工配置网络参数。
+- 支持在客户端「设置」和「同步设置」中直接浏览、安全更换本地同步文件夹路径，无需打开网页控制台。
+
+## 下载与了解
+
+当前发布：**老九远程设备管理 2.5.2**，Windows 64 位，发布于 **2026 年 12 月 30 日**。安装包大小：**114,926,394 字节（约 109.6 MB）**，尚未进行数字签名。
+
+### 2.5.2 更新内容
+
+- 新增客户端内直接浏览并安全更换同步文件夹路径功能（在「设置」与「同步设置」页均支持，无需打开 Syncthing 网页）。
+- 更换路径时自动执行“先解绑旧目录 → 可选复制旧文件 → 重新绑定新路径”，避免误删对端文件，且无需重新配对设备。
+- 支持在「同步设置」中针对不同同步目录 ID 分别指定本地文件夹路径。
+
+<CardGrid>
+	<LinkCard title="下载最新版" description="老九远程设备管理 2.5.2 · Windows 64 位安装包，约 109.6 MB。" href="https://dl.yunbg.vip/files/laojiu-remote-2.5.2-setup.exe" target="_blank" rel="noopener noreferrer" />
+	<LinkCard title="校验值" description="查看 SHA256 校验值，用于确认文件完整性。" href="https://dl.yunbg.vip/files/laojiu-remote-2.5.2-setup.exe.sha256" target="_blank" rel="noopener noreferrer" />
+</CardGrid>
+
+> SHA256：`B4BD70BCF43BE4FBE8A686503E50BAF065D7B4C9435543E35BC6719FA58C5345`
+
+## 一句话介绍
+
+**老九远程设备管理，把内网组网、远程控屏、硬件 KVM 和文件夹同步放到一个本地客户端里。**
