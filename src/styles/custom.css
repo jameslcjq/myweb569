@@ -426,3 +426,55 @@
 		width: min(21rem, calc(100vw - 1.5rem));
 	}
 }
+
+/* Homepage: online services and a compact desktop-software navigation. */
+.online-tool-showcase .software-card {
+	min-height: 12.5rem;
+}
+.online-tool-showcase .software-card a {
+	margin-top: auto;
+}
+.desktop-software-nav {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin-bottom: 1.3rem;
+}
+.desktop-software-nav a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	padding: 0.65rem 0.55rem;
+	margin: 0;
+	text-align: center;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	background: color-mix(in srgb, var(--sl-color-blue-low) 26%, var(--sl-color-black));
+	color: var(--sl-color-white);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	text-decoration: none;
+}
+.desktop-software-nav a:hover,
+.desktop-software-nav a:focus-visible {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-accent-low);
+}
+.software-details {
+	margin-top: 1.5rem;
+}
+.software-details > summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+@media (max-width: 50rem) {
+	.desktop-software-nav {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 24rem) {
+	.desktop-software-nav {
+		grid-template-columns: 1fr;
+	}
+}

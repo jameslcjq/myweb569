@@ -1,6 +1,7 @@
 ---
 title: 学校食堂财务软件：食常财务
 description: 面向学校食堂财务人员的Windows软件，辅助整理银行流水和采购数据、生成凭证、核对供应商往来并整理月末报表。
+tableOfContents: false
 sidebar:
   label: 食常财务
 ---
@@ -9,6 +10,20 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import FloatingContact from '../../../components/FloatingContact.astro';
 
 <FloatingContact />
+
+面向学校食堂的 Windows 财务软件，支持银行流水和采购数据整理、自动生成凭证、供应商往来对账，以及月末报表整理。
+
+更新前请备份账套；安装包尚未数字签名。
+
+## 下载与了解
+
+<CardGrid>
+	<LinkCard title="下载最新版" description="食常财务 1.2.35 实例1安装包，约111.9 MiB。" href="https://jyj.yunbg.vip/downloads/files/stcw-1.2.35-setup.exe" target="_blank" rel="noopener noreferrer" />
+	<LinkCard title="校验值" description="查看 SHA256 校验值，用于确认文件完整性。" href="https://jyj.yunbg.vip/downloads/files/stcw-1.2.35-setup.exe.sha256" target="_blank" rel="noopener noreferrer" />
+</CardGrid>
+
+<details class="software-details">
+<summary>详细功能与版本说明</summary>
 
 食堂账务每天都在产生数据：伙食费收入、银行流水、食材采购、供应商往来、月末结账、报表上报。如果依靠手工录入和反复核对，不仅耗时，也容易出现漏记、错记和报表口径不一致的问题。
 
@@ -84,17 +99,15 @@ import FloatingContact from '../../../components/FloatingContact.astro';
 
 **升级前请先备份现有账套。** 恢复备份时，正式账和历史账会一起回到备份时点，备份之后新增的数据不会保留。导入历史账并核对完成后，建议再做一次备份。
 
-## 下载与了解
-
+## 发布与安装说明
 当前版本：**1.2.35 · 实例1**。安装包大小：**117,300,430 字节（约111.9 MiB）**。安装包尚未数字签名。
 
-<CardGrid>
-	<LinkCard title="下载最新版" description="食常财务 1.2.35 实例1安装包，约111.9 MiB。" href="https://jyj.yunbg.vip/downloads/files/stcw-1.2.35-setup.exe" target="_blank" rel="noopener noreferrer" />
-	<LinkCard title="校验值" description="查看 SHA256 校验值，用于确认文件完整性。" href="https://jyj.yunbg.vip/downloads/files/stcw-1.2.35-setup.exe.sha256" target="_blank" rel="noopener noreferrer" />
-</CardGrid>
+
 
 ## 一句话介绍
 
 **食常财务，让食堂流水自动变凭证，让往来账自动对清，让月末报表自动整理好。**
 
 对于学校食堂来说，它不是简单的表格工具，而是一套围绕食堂业务流程设计的财务工作台。日常少录入，月末少核对，报表少返工，让财务人员把更多时间放在审核和管理上。
+
+</details>

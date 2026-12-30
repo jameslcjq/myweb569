@@ -1,6 +1,7 @@
 ---
 title: 学校财务票据与凭证批量打印软件
 description: 面向学校财务票据、凭证和固定格式材料的Windows打印工具，用于集中管理常用模板并减少批量、重复打印时的手工操作。
+tableOfContents: false
 sidebar:
   label: 票据打印软件
 ---
@@ -9,6 +10,20 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import FloatingContact from '../../../components/FloatingContact.astro';
 
 <FloatingContact />
+
+面向学校财务票据、凭证和固定格式材料的 Windows 打印软件，集中管理常用模板，减少批量和重复打印的手工操作。
+
+适用于 Windows x64；需要 .NET 10 Desktop Runtime（x64），DTZ 辅助程序需要 .NET Framework 4.8。
+
+## 下载与了解
+
+<CardGrid>
+	<LinkCard title="下载最新版" description="票据打印软件 1.5.10 安装包，约 13.4 MB。2026-10-22 发布。" href="/downloads/files/laojiu-print-1.5.10-setup.exe" />
+	<LinkCard title="校验值" description="查看 SHA256 校验值，用于确认文件完整性。" href="/downloads/files/laojiu-print-1.5.10-setup.exe.sha256" target="_blank" rel="noopener noreferrer" />
+</CardGrid>
+
+<details class="software-details">
+<summary>详细功能与版本说明</summary>
 
 票据打印软件是一款面向日常财务办公场景的小工具，主要解决“材料固定、打印频繁、操作重复”的问题。它把常用票据、凭证和固定格式材料集中到一个桌面工具里，减少反复打开文件、查找模板、调整格式和选择打印机的时间。
 
@@ -35,13 +50,7 @@ import FloatingContact from '../../../components/FloatingContact.astro';
 
 对于财务人员来说，它更像一个“打印工作台”：不替代业务审核，但可以减少打印环节的机械重复，让时间花在核对内容本身，而不是花在找文件和调格式上。
 
-## 下载与了解
-
-<CardGrid>
-	<LinkCard title="下载最新版" description="票据打印软件 1.5.10 安装包，约 13.4 MB。2026-10-22 发布。" href="/downloads/files/laojiu-print-1.5.10-setup.exe" />
-	<LinkCard title="校验值" description="查看 SHA256 校验值，用于确认文件完整性。" href="/downloads/files/laojiu-print-1.5.10-setup.exe.sha256" target="_blank" rel="noopener noreferrer" />
-</CardGrid>
-
+## 发布与安装说明
 ### 安装说明
 
 适用于 Windows x64。安装包不集成 .NET，主程序需要系统已安装 **.NET 10 Desktop Runtime（x64 桌面运行时）**；DTZ 模板解析辅助程序使用 .NET Framework 4.8。已具备对应运行环境的电脑无需重复安装。
@@ -61,3 +70,4 @@ import FloatingContact from '../../../components/FloatingContact.astro';
 
 **票据打印软件，把常用票据和固定格式材料集中起来，让重复打印更快、更稳。**
 
+</details>
