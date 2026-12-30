@@ -42,11 +42,6 @@ const groups = [
   <div class="tool-nav-grid tool-nav-quick">
     {quick.map(t=><a href={t.url} target={t.url.startsWith('https:')?'_blank':undefined} rel={t.url.startsWith('https:')?'noopener noreferrer':undefined}><strong>{t.title}</strong><span>{t.badge}</span></a>)}
   </div>
-  <div class="tool-nav-search">
-    <label for="tool-nav-search">全部功能分类</label>
-    <input id="tool-nav-search" type="search" placeholder="搜索工具：如 Word、Excel、水印、JSON…" autocomplete="off" />
-    <p id="tool-nav-results" role="status" aria-live="polite">点击分类展开全部工具。</p>
-  </div>
   <div class="tool-category-list">
     {groups.map(g=><details class="tool-category">
       <summary><span>{g.title}</span><small>{g.sections.reduce((n,s)=>n+s.items.length,0)} 项</small></summary>
@@ -60,30 +55,6 @@ const groups = [
   </div>
   <p class="tool-nav-original">原版工具：<a href="https://mazanoke.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Mazanoke</a> · <a href="https://tools.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Omni Tools</a> · <a href="https://pdf.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Stirling-PDF</a> · <a href="https://paperless.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Paperless-ngx</a></p>
 </section>
-<script>
-  const input = document.querySelector<HTMLInputElement>('#tool-nav-search');
-  const status = document.querySelector<HTMLElement>('#tool-nav-results');
-  const categories = Array.from(document.querySelectorAll<HTMLDetailsElement>('.tool-category'));
-  input?.addEventListener('input',()=>{
-    const q=input.value.trim().toLowerCase();
-    let count=0;
-    for(const category of categories){
-      let local=0;
-      for(const subgroup of category.querySelectorAll<HTMLElement>('.tool-subgroup')){
-        let subtotal=0;
-        for(const link of subgroup.querySelectorAll<HTMLAnchorElement>('a[data-search]')){
-          const hay=link.dataset.search||'';
-          const match=!q||hay.replace(/\s+/g,'').includes(q.replace(/\s+/g,''))&&/[^a-z0-9\s]/.test(q)||q.split(/\s+/).every(token=>/^[a-z0-9]+$/.test(token)?hay.split(/[^a-z0-9]+/).some(word=>word===token):hay.includes(token));
-          link.hidden=!match;if(match)subtotal++;
-        }
-        subgroup.hidden=!!q&&subtotal===0;local+=subtotal;
-      }
-      category.hidden=!!q&&local===0;
-      category.open=!!q&&local>0;count+=local;
-    }
-    if(status)status.textContent=q?(count?('找到 '+count+' 个功能。'):'没有匹配的工具，请换个关键词。'):'点击分类展开全部工具。';
-  });
-</script>
 <style>
   .tool-nav-caption,.tool-nav-original {font-size:.85rem;color:var(--sl-color-gray-3);}
   .tool-nav-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:0.9rem 0 1.2rem;}
@@ -92,10 +63,6 @@ const groups = [
   .tool-nav-grid a strong {font-size:.92rem;margin:0;line-height:1.35;}
   .tool-nav-grid a:hover,.tool-category-links a:hover {border-color:var(--sl-color-accent);background:var(--sl-color-accent-low);}
   .tool-nav-grid a:nth-child(-n+3) {border-color:color-mix(in srgb,var(--sl-color-accent) 55%,var(--sl-color-gray-5));}
-  .tool-nav-search {margin-top:1.1rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.65rem;align-items:center;}
-  .tool-nav-search label {font-weight:700;margin:0;}
-  .tool-nav-search input {width:100%;padding:.65rem .8rem;border-radius:.5rem;border:1px solid var(--sl-color-gray-5);background:var(--sl-color-bg);color:var(--sl-color-white);margin:0;}
-  .tool-nav-search p {font-size:.8rem;color:var(--sl-color-gray-3);grid-column:1/-1;margin:0;}
   .tool-category-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.65rem;}
   .tool-category {border:1px solid var(--sl-color-gray-5);border-radius:.5rem;padding:.7rem .85rem;background:var(--sl-color-black);margin:0;}
   .tool-category[open] {grid-column:1/-1;}
@@ -107,6 +74,6 @@ const groups = [
   .tool-category p {font-size:.78rem;color:var(--sl-color-gray-3);margin:.5rem 0;}
   .tool-category-links {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;}
   .tool-category-links a {border:1px solid var(--sl-color-gray-5);border-radius:.4rem;padding:.45rem .55rem;margin:0;font-size:.85rem;text-decoration:none;color:var(--sl-color-white);}
-  @media(max-width:50rem){.tool-nav-grid,.tool-category-links{grid-template-columns:repeat(2,minmax(0,1fr));}.tool-nav-search{grid-template-columns:1fr;}.tool-category-list{grid-template-columns:1fr;}}
+  @media(max-width:50rem){.tool-nav-grid,.tool-category-links{grid-template-columns:repeat(2,minmax(0,1fr));}.tool-category-list{grid-template-columns:1fr;}}
   @media(max-width:24rem){.tool-nav-grid,.tool-category-links{grid-template-columns:1fr;}}
 </style>
