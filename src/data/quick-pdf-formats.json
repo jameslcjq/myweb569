@@ -1,0 +1,78 @@
+[
+  {
+    "id": "pdf-to-word",
+    "title": "PDF 转 Word",
+    "ext": "docx",
+    "endpoint": "word",
+    "params": {
+      "outputFormat": "docx"
+    },
+    "desc": "将 PDF 转换为可编辑的 Word 文档。"
+  },
+  {
+    "id": "pdf-to-excel",
+    "title": "PDF 转 Excel",
+    "ext": "xlsx",
+    "endpoint": "xlsx",
+    "params": {},
+    "desc": "提取 PDF 表格并导出为可编辑的 Excel 工作簿。"
+  },
+  {
+    "id": "pdf-to-ppt",
+    "title": "PDF 转 PowerPoint",
+    "ext": "pptx",
+    "endpoint": "presentation",
+    "params": {
+      "outputFormat": "pptx"
+    },
+    "desc": "将 PDF 页面转换为 PowerPoint 演示文稿。"
+  },
+  {
+    "id": "pdf-to-csv",
+    "title": "PDF 转 CSV",
+    "ext": "csv",
+    "endpoint": "csv",
+    "params": {},
+    "desc": "提取 PDF 表格为 CSV 数据文件。"
+  },
+  {
+    "id": "pdf-to-text",
+    "title": "PDF 转 TXT",
+    "ext": "txt",
+    "endpoint": "text",
+    "params": {
+      "outputFormat": "txt"
+    },
+    "desc": "提取 PDF 中的文字并保存为 TXT 文本文件。"
+  },
+  {
+    "id": "pdf-to-markdown",
+    "title": "PDF 转 Markdown",
+    "ext": "md",
+    "endpoint": "markdown",
+    "params": {
+      "outputFormat": "md"
+    },
+    "desc": "将 PDF 中的文字和表格转换为 Markdown。"
+  },
+  {
+    "id": "pdf-to-odt",
+    "title": "PDF 转 ODT",
+    "ext": "odt",
+    "endpoint": "word",
+    "params": {
+      "outputFormat": "odt"
+    },
+    "desc": "将 PDF 转换为 OpenDocument 文本文档。"
+  },
+  {
+    "id": "pdf-to-odp",
+    "title": "PDF 转 ODP",
+    "ext": "odp",
+    "endpoint": "presentation",
+    "params": {
+      "outputFormat": "odp"
+    },
+    "desc": "将 PDF 转换为 OpenDocument 演示文稿。"
+  }
+]

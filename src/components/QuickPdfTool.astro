@@ -1,0 +1,95 @@
+---
+import formats from '../data/quick-pdf-formats.json';
+const { toolId } = Astro.props;
+const tool = formats.find(t => t.id === toolId);
+if (!tool) throw new Error('Invalid PDF conversion tool');
+---
+<section class="quick-pdf-tool" data-endpoint={tool.endpoint} data-format={tool.ext} data-params={JSON.stringify(tool.params)} aria-label={tool.title}>
+  <p class="quick-tool-intro">{tool.desc} 上传、转换、下载，全程使用现有的自托管 PDF 服务。</p>
+  <div class="quick-tool-steps">
+    <span>① 选择 PDF</span><span>② 点击转换</span><span>③ 下载文件</span>
+  </div>
+  <form class="quick-tool-form">
+    <label class="quick-file-label" for="quick-pdf-file">选择 PDF 文件</label>
+    <input id="quick-pdf-file" type="file" name="fileInput" accept=".pdf,application/pdf" required />
+    <p class="quick-tool-help">单文件不超过 60 MB。扫描件请先进行 <a href="https://pdf.hujiuxi.top/ocr" target="_blank" rel="noopener noreferrer">OCR 文字识别</a>。请勿上传财务、个人身份等敏感资料。</p>
+    <div class="quick-tool-actions">
+      <button type="submit" class="quick-convert">转换为 {tool.ext.toUpperCase()}</button>
+      <button type="button" class="quick-cancel" hidden>取消</button>
+      <a class="quick-download" hidden>下载 {tool.ext.toUpperCase()}</a>
+    </div>
+    <p class="quick-status" role="status" aria-live="polite">请选择一个 PDF 文件。</p>
+  </form>
+  <p class="quick-tool-help"><a href="/#online-tools">返回全部在线工具</a> · <a href="https://pdf.hujiuxi.top/convert" target="_blank" rel="noopener noreferrer">打开原版转换工具（高级选项）</a></p>
+</section>
+<script>
+  const base = 'https://pdf.hujiuxi.top/api/v1/convert/pdf/';
+  for (const host of document.querySelectorAll<HTMLElement>('.quick-pdf-tool')) {
+    const form = host.querySelector<HTMLFormElement>('form')!;
+    const fileInput = host.querySelector<HTMLInputElement>('input[type=file]')!;
+    const convert = host.querySelector<HTMLButtonElement>('.quick-convert')!;
+    const cancel = host.querySelector<HTMLButtonElement>('.quick-cancel')!;
+    const download = host.querySelector<HTMLAnchorElement>('.quick-download')!;
+    const status = host.querySelector<HTMLElement>('.quick-status')!;
+    const ext = host.dataset.format!;
+    const endpoint = host.dataset.endpoint!;
+    const allowed: Record<string, string[]> = {word:['docx','odt'],xlsx:['xlsx'],presentation:['pptx','odp'],csv:['csv'],text:['txt'],markdown:['md']};
+    if (!allowed[endpoint]?.includes(ext)) { convert.disabled = true; status.textContent='此格式暂不支持。'; continue; }
+    let controller: AbortController | null = null;
+    let resultUrl = '';
+    const clearResult = () => { if (resultUrl) URL.revokeObjectURL(resultUrl); resultUrl=''; download.hidden=true; download.removeAttribute('href'); };
+    fileInput.addEventListener('change', () => {
+      clearResult();
+      status.textContent=fileInput.files?.[0] ? '已选择：' + fileInput.files[0].name : '请选择一个 PDF 文件。';
+    });
+    cancel.addEventListener('click',()=>controller?.abort());
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if (controller) return;
+      const file=fileInput.files?.[0];clearResult();
+      if (!file || !file.name.toLowerCase().endsWith('.pdf')) {status.textContent='请选择 PDF 文件。';return;}
+      if (file.size===0 || file.size>60*1024*1024) {status.textContent='文件为空或超过 60 MB 上限。';return;}
+      const header=new Uint8Array(await file.slice(0,1024).arrayBuffer());
+      if (!new TextDecoder().decode(header).includes('%PDF-')) {status.textContent='文件似乎不是有效 PDF。';return;}
+      const data=new FormData();data.append('fileInput',file);
+      for (const [k,v] of Object.entries(JSON.parse(host.dataset.params || '{}'))) data.append(k,String(v));
+      controller=new AbortController();const signal=controller.signal;
+      const timer=window.setTimeout(()=>controller?.abort(),180000);
+      convert.disabled=true;fileInput.disabled=true;cancel.hidden=false;status.textContent='正在上传并转换，请稍候…';
+      try {
+        const response=await fetch(base+endpoint,{method:'POST',body:data,credentials:'omit',signal,cache:'no-store'});
+        if(!response.ok) throw new Error(response.status===429?'服务器繁忙，请稍后重试。':response.status===413?'文件体积超过服务器上限。':'转换失败（HTTP '+response.status+'）。');
+        const contentType=(response.headers.get('content-type')||'').toLowerCase();
+        if(contentType.includes('text/html')||contentType.includes('application/problem+json')||contentType.includes('application/json')) throw new Error('服务器未返回转换文件。');
+        const blob=await response.blob();
+        if(!blob.size) throw new Error('服务器返回空文件。');
+        if(['docx','xlsx','pptx','odt','odp'].includes(ext)){
+          const head=new Uint8Array(await blob.slice(0,4).arrayBuffer());
+          if(head[0]!==80||head[1]!==75) throw new Error('服务器未返回有效 Office 文件。');
+        }
+        resultUrl=URL.createObjectURL(blob);download.href=resultUrl;download.download=file.name.replace(/\.pdf$/i,'')+'.'+ext;download.hidden=false;
+        status.textContent='转换完成。点击下载保存文件。';
+      } catch(e) {status.textContent=signal.aborted?'转换已取消或超时，请重试。':e instanceof Error?e.message:'转换失败，请重试。';}
+      finally {clearTimeout(timer);controller=null;convert.disabled=false;fileInput.disabled=false;cancel.hidden=true;}
+    });
+    window.addEventListener('pagehide',()=>{controller?.abort();clearResult();});
+  }
+</script>
+<style>
+  .quick-pdf-tool {max-width: 48rem; margin: 1.25rem auto;}
+  .quick-tool-intro {font-size: 1rem; color: var(--sl-color-gray-2);}
+  .quick-tool-steps {display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0;}
+  .quick-tool-steps span {border: 1px solid var(--sl-color-gray-5); border-radius: 999px; padding: .35rem .75rem; font-size: .86rem;}
+  .quick-tool-form {border: 1px solid var(--sl-color-gray-5); border-radius: .75rem; padding: clamp(1rem,3vw,2rem); background: var(--sl-color-black); box-shadow: var(--sl-shadow-sm);}
+  .quick-file-label {display: block; font-weight: 700; margin-bottom: .65rem;}
+  input[type=file] {display:block; padding: .9rem; border: 2px dashed var(--sl-color-gray-5); border-radius: .55rem; width:100%; box-sizing:border-box;}
+  .quick-tool-help {font-size: .85rem; color: var(--sl-color-gray-3); line-height: 1.65;}
+  .quick-tool-actions {display:flex; gap:.65rem; flex-wrap:wrap; margin: 1.25rem 0 .65rem;}
+  .quick-tool-actions button,.quick-tool-actions a {border:0; border-radius:.5rem; padding:.7rem 1rem; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; margin:0;}
+  .quick-convert {background:var(--sl-color-accent); color:var(--sl-color-text-invert);}
+  .quick-cancel {background:var(--sl-color-gray-6); color:var(--sl-color-white);}
+  .quick-download {background:#167340; color:white;}
+  .quick-download[hidden],.quick-cancel[hidden] {display:none!important;}
+  .quick-convert:disabled {opacity:.65;cursor:wait;}
+  .quick-status {font-weight:600;}
+</style>

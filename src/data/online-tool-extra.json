@@ -1,0 +1,278 @@
+{
+  "pdfGroups": [
+    {
+      "title": "编辑与阅读",
+      "items": [
+        {
+          "title": "PDF 文本编辑器",
+          "url": "https://pdf.hujiuxi.top/pdf-text-editor"
+        },
+        {
+          "title": "PDF 比较",
+          "url": "https://pdf.hujiuxi.top/compare"
+        },
+        {
+          "title": "PDF 多功能编辑器",
+          "url": "https://pdf.hujiuxi.top/multi-tool"
+        },
+        {
+          "title": "PDF 阅读",
+          "url": "https://pdf.hujiuxi.top/read"
+        },
+        {
+          "title": "添加文本",
+          "url": "https://pdf.hujiuxi.top/add-text"
+        },
+        {
+          "title": "添加图片",
+          "url": "https://pdf.hujiuxi.top/add-image"
+        },
+        {
+          "title": "注释",
+          "url": "https://pdf.hujiuxi.top/annotate"
+        },
+        {
+          "title": "表单编辑",
+          "url": "https://pdf.hujiuxi.top/form-fill"
+        }
+      ]
+    },
+    {
+      "title": "文档安全与签署",
+      "items": [
+        {
+          "title": "遮盖",
+          "url": "https://pdf.hujiuxi.top/redact"
+        },
+        {
+          "title": "签名",
+          "url": "https://pdf.hujiuxi.top/sign"
+        },
+        {
+          "title": "添加密码",
+          "url": "https://pdf.hujiuxi.top/add-password"
+        },
+        {
+          "title": "添加水印",
+          "url": "https://pdf.hujiuxi.top/watermark"
+        },
+        {
+          "title": "添加印章",
+          "url": "https://pdf.hujiuxi.top/add-stamp"
+        },
+        {
+          "title": "安全清理",
+          "url": "https://pdf.hujiuxi.top/sanitize"
+        },
+        {
+          "title": "展平 PDF",
+          "url": "https://pdf.hujiuxi.top/flatten"
+        },
+        {
+          "title": "解锁 PDF 表单",
+          "url": "https://pdf.hujiuxi.top/unlock-p-d-f-forms"
+        },
+        {
+          "title": "修改权限",
+          "url": "https://pdf.hujiuxi.top/change-permissions"
+        },
+        {
+          "title": "移除密码",
+          "url": "https://pdf.hujiuxi.top/remove-password"
+        },
+        {
+          "title": "移除证书签名",
+          "url": "https://pdf.hujiuxi.top/remove-cert-sign"
+        }
+      ]
+    },
+    {
+      "title": "页面编排与提取",
+      "items": [
+        {
+          "title": "PDF 合并",
+          "url": "https://pdf.hujiuxi.top/merge"
+        },
+        {
+          "title": "PDF 压缩",
+          "url": "https://pdf.hujiuxi.top/compress"
+        },
+        {
+          "title": "PDF 裁剪",
+          "url": "https://pdf.hujiuxi.top/crop"
+        },
+        {
+          "title": "PDF 旋转",
+          "url": "https://pdf.hujiuxi.top/rotate"
+        },
+        {
+          "title": "自动旋转",
+          "url": "https://pdf.hujiuxi.top/auto-rotate"
+        },
+        {
+          "title": "PDF 拆分",
+          "url": "https://pdf.hujiuxi.top/split"
+        },
+        {
+          "title": "重组页面",
+          "url": "https://pdf.hujiuxi.top/reorganize-pages"
+        },
+        {
+          "title": "调整尺寸/缩放",
+          "url": "https://pdf.hujiuxi.top/scale-pages"
+        },
+        {
+          "title": "添加页码",
+          "url": "https://pdf.hujiuxi.top/add-page-numbers"
+        },
+        {
+          "title": "多页布局",
+          "url": "https://pdf.hujiuxi.top/page-layout"
+        },
+        {
+          "title": "小册子拼版",
+          "url": "https://pdf.hujiuxi.top/booklet-imposition"
+        },
+        {
+          "title": "PDF 转单一大页",
+          "url": "https://pdf.hujiuxi.top/pdf-to-single-page"
+        },
+        {
+          "title": "管理附件",
+          "url": "https://pdf.hujiuxi.top/add-attachments"
+        },
+        {
+          "title": "创建 Portfolio",
+          "url": "https://pdf.hujiuxi.top/create-portfolio"
+        },
+        {
+          "title": "提取页面",
+          "url": "https://pdf.hujiuxi.top/extract-pages"
+        },
+        {
+          "title": "提取图像",
+          "url": "https://pdf.hujiuxi.top/extract-images"
+        },
+        {
+          "title": "删除页面",
+          "url": "https://pdf.hujiuxi.top/remove-pages"
+        },
+        {
+          "title": "删除空白页",
+          "url": "https://pdf.hujiuxi.top/remove-blanks"
+        },
+        {
+          "title": "删除标注",
+          "url": "https://pdf.hujiuxi.top/remove-annotations"
+        },
+        {
+          "title": "移除图像",
+          "url": "https://pdf.hujiuxi.top/remove-image"
+        }
+      ]
+    },
+    {
+      "title": "OCR、验证与高级处理",
+      "items": [
+        {
+          "title": "PDF 中文 OCR",
+          "url": "https://pdf.hujiuxi.top/ocr"
+        },
+        {
+          "title": "获取 PDF 信息",
+          "url": "https://pdf.hujiuxi.top/get-pdf-info"
+        },
+        {
+          "title": "PDF 无障碍",
+          "url": "https://pdf.hujiuxi.top/check-accessibility"
+        },
+        {
+          "title": "归档 PDF/A",
+          "url": "https://pdf.hujiuxi.top/archive-pdf"
+        },
+        {
+          "title": "更改元数据",
+          "url": "https://pdf.hujiuxi.top/change-metadata"
+        },
+        {
+          "title": "编辑目录",
+          "url": "https://pdf.hujiuxi.top/edit-table-of-contents"
+        },
+        {
+          "title": "自动重命名",
+          "url": "https://pdf.hujiuxi.top/auto-rename"
+        },
+        {
+          "title": "调整颜色/对比度",
+          "url": "https://pdf.hujiuxi.top/adjust-contrast"
+        },
+        {
+          "title": "修复 PDF",
+          "url": "https://pdf.hujiuxi.top/repair"
+        },
+        {
+          "title": "拆分扫描照片",
+          "url": "https://pdf.hujiuxi.top/scanner-image-split"
+        },
+        {
+          "title": "叠加 PDF",
+          "url": "https://pdf.hujiuxi.top/overlay-pdfs"
+        },
+        {
+          "title": "替换和反转颜色",
+          "url": "https://pdf.hujiuxi.top/replace-color"
+        },
+        {
+          "title": "其他格式转换",
+          "url": "https://pdf.hujiuxi.top/convert"
+        }
+      ]
+    }
+  ],
+  "paperless": [
+    {
+      "title": "文档管理与搜索",
+      "url": "https://paperless.hujiuxi.top/documents/"
+    },
+    {
+      "title": "上传文档与工作台",
+      "url": "https://paperless.hujiuxi.top/dashboard/"
+    },
+    {
+      "title": "标签",
+      "url": "https://paperless.hujiuxi.top/tags/"
+    },
+    {
+      "title": "往来单位",
+      "url": "https://paperless.hujiuxi.top/correspondents/"
+    },
+    {
+      "title": "文档类型",
+      "url": "https://paperless.hujiuxi.top/documenttypes/"
+    },
+    {
+      "title": "存储路径",
+      "url": "https://paperless.hujiuxi.top/storagepaths/"
+    },
+    {
+      "title": "自定义字段",
+      "url": "https://paperless.hujiuxi.top/customfields/"
+    },
+    {
+      "title": "文档属性",
+      "url": "https://paperless.hujiuxi.top/documentproperties/"
+    },
+    {
+      "title": "回收站",
+      "url": "https://paperless.hujiuxi.top/trash/"
+    },
+    {
+      "title": "处理任务",
+      "url": "https://paperless.hujiuxi.top/tasks/"
+    },
+    {
+      "title": "保存的视图",
+      "url": "https://paperless.hujiuxi.top/savedviews/"
+    }
+  ]
+}

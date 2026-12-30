@@ -1,0 +1,837 @@
+{
+  "sourceCommit": "3962355",
+  "groups": {
+    "audio": [
+      {
+        "category": "audio",
+        "path": "audio/change-speed",
+        "title": "更改音频速度",
+        "en": "Change audio speed"
+      },
+      {
+        "category": "audio",
+        "path": "audio/extract-audio",
+        "title": "从视频中提取音频",
+        "en": "Extract Audio from Video"
+      },
+      {
+        "category": "audio",
+        "path": "audio/loop",
+        "title": "循环播放音频",
+        "en": "Loop Audio"
+      },
+      {
+        "category": "audio",
+        "path": "audio/merge-audio",
+        "title": "合并音频",
+        "en": "Merge Audio"
+      },
+      {
+        "category": "audio",
+        "path": "audio/trim",
+        "title": "修剪音频",
+        "en": "Trim Audio"
+      }
+    ],
+    "converters": [
+      {
+        "category": "converters",
+        "path": "converters/audio-converter",
+        "title": "音频转换器",
+        "en": "Audio Converter"
+      },
+      {
+        "category": "converters",
+        "path": "converters/convert-to-jpg",
+        "title": "图片转 JPG",
+        "en": "Convert Images to JPG"
+      },
+      {
+        "category": "converters",
+        "path": "converters/convert-to-webp",
+        "title": "将图像转换为 WebP",
+        "en": "Convert Images to WebP"
+      },
+      {
+        "category": "converters",
+        "path": "converters/video-to-gif",
+        "title": "视频转 GIF",
+        "en": "Video to GIF"
+      }
+    ],
+    "csv": [
+      {
+        "category": "csv",
+        "path": "csv/change-csv-separator",
+        "title": "更改 CSV 分隔符",
+        "en": "Change CSV Separator"
+      },
+      {
+        "category": "csv",
+        "path": "csv/csv-rows-to-columns",
+        "title": "将 CSV 行转换为列",
+        "en": "Convert CSV Rows to Columns"
+      },
+      {
+        "category": "csv",
+        "path": "csv/csv-to-json",
+        "title": "将 CSV 转换为 JSON",
+        "en": "Convert CSV to JSON"
+      },
+      {
+        "category": "csv",
+        "path": "csv/csv-to-tsv",
+        "title": "将 CSV 转换为 TSV",
+        "en": "Convert CSV to TSV"
+      },
+      {
+        "category": "csv",
+        "path": "csv/csv-to-xml",
+        "title": "将 CSV 转换为 XML",
+        "en": "Convert CSV to XML"
+      },
+      {
+        "category": "csv",
+        "path": "csv/csv-to-yaml",
+        "title": "将 CSV 转换为 YAML",
+        "en": "Convert CSV to YAML"
+      },
+      {
+        "category": "csv",
+        "path": "csv/find-incomplete-csv-records",
+        "title": "查找不完整的 CSV 记录",
+        "en": "Find incomplete CSV records"
+      },
+      {
+        "category": "csv",
+        "path": "csv/insert-csv-columns",
+        "title": "插入 CSV 列",
+        "en": "Insert CSV columns"
+      },
+      {
+        "category": "csv",
+        "path": "csv/swap-csv-columns",
+        "title": "交换 CSV 列",
+        "en": "Swap CSV Columns"
+      },
+      {
+        "category": "csv",
+        "path": "csv/transpose-csv",
+        "title": "转置 CSV",
+        "en": "Transpose CSV"
+      },
+      {
+        "category": "csv",
+        "path": "csv/tsv-to-json",
+        "title": "TSV 到 JSON",
+        "en": "TSV to JSON"
+      }
+    ],
+    "gif": [
+      {
+        "category": "gif",
+        "path": "gif/change-speed",
+        "title": "更改 GIF 速度",
+        "en": "Change GIF Speed"
+      },
+      {
+        "category": "gif",
+        "path": "gif/images-to-gif",
+        "title": "图片转 GIF",
+        "en": "Images to GIF"
+      }
+    ],
+    "image-generic": [
+      {
+        "category": "image-generic",
+        "path": "image-generic/change-colors",
+        "title": "改变图像的颜色",
+        "en": "Change colors in image"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/change-opacity",
+        "title": "更改图像不透明度",
+        "en": "Change image Opacity"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/compress",
+        "title": "图片压缩",
+        "en": "Compress Images"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/create-transparent",
+        "title": "创建透明 PNG",
+        "en": "Create transparent PNG"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/crop",
+        "title": "裁剪图片",
+        "en": "Crop Image"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/editor",
+        "title": "图像编辑器",
+        "en": "Image Editor"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/image-to-text",
+        "title": "图片 OCR 文字识别",
+        "en": "Image to Text (OCR)"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/qr-code",
+        "title": "二维码生成器",
+        "en": "QR Code Generator"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/remove-background",
+        "title": "图片去背景",
+        "en": "Remove Background from Image"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/resize",
+        "title": "图片调整尺寸",
+        "en": "Resize Image"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/rotate",
+        "title": "旋转图像",
+        "en": "Rotate Image"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/split-to-pages",
+        "title": "长图分页",
+        "en": "Split Image into Pages"
+      },
+      {
+        "category": "image-generic",
+        "path": "image-generic/watermark",
+        "title": "图片添加水印",
+        "en": "Watermark Images"
+      }
+    ],
+    "json": [
+      {
+        "category": "json",
+        "path": "json/escape-json",
+        "title": "转义 JSON",
+        "en": "Escape JSON"
+      },
+      {
+        "category": "json",
+        "path": "json/json-comparison",
+        "title": "比较 JSON",
+        "en": "Compare JSON"
+      },
+      {
+        "category": "json",
+        "path": "json/json-to-csv",
+        "title": "JSON 转 CSV",
+        "en": "JSON to CSV"
+      },
+      {
+        "category": "json",
+        "path": "json/json-to-xml",
+        "title": "JSON 到 XML",
+        "en": "JSON to XML"
+      },
+      {
+        "category": "json",
+        "path": "json/minify",
+        "title": "最小化 JSON",
+        "en": "Minify JSON"
+      },
+      {
+        "category": "json",
+        "path": "json/prettify",
+        "title": "美化 JSON",
+        "en": "Prettify JSON"
+      },
+      {
+        "category": "json",
+        "path": "json/sort",
+        "title": "JSON 排序",
+        "en": "Sort JSON"
+      },
+      {
+        "category": "json",
+        "path": "json/stringify",
+        "title": "字符串化 JSON",
+        "en": "Stringify JSON"
+      },
+      {
+        "category": "json",
+        "path": "json/validateJson",
+        "title": "验证 JSON",
+        "en": "Validate JSON"
+      }
+    ],
+    "list": [
+      {
+        "category": "list",
+        "path": "list/chunk",
+        "title": "列表分组",
+        "en": "Chunk List"
+      },
+      {
+        "category": "list",
+        "path": "list/duplicate",
+        "title": "列表复制",
+        "en": "Duplicate"
+      },
+      {
+        "category": "list",
+        "path": "list/find-most-popular",
+        "title": "查找高频项",
+        "en": "Find most popular"
+      },
+      {
+        "category": "list",
+        "path": "list/find-unique",
+        "title": "查找唯一项",
+        "en": "Find unique"
+      },
+      {
+        "category": "list",
+        "path": "list/reverse",
+        "title": "列表反转",
+        "en": "Reverse"
+      },
+      {
+        "category": "list",
+        "path": "list/rotate",
+        "title": "列表旋转",
+        "en": "Rotate"
+      },
+      {
+        "category": "list",
+        "path": "list/shuffle",
+        "title": "列表随机排序",
+        "en": "Shuffle"
+      },
+      {
+        "category": "list",
+        "path": "list/sort",
+        "title": "列表排序",
+        "en": "Sort"
+      },
+      {
+        "category": "list",
+        "path": "list/truncate",
+        "title": "截断列表",
+        "en": "Truncate"
+      },
+      {
+        "category": "list",
+        "path": "list/unwrap",
+        "title": "列表去除包裹字符",
+        "en": "Unwrap"
+      },
+      {
+        "category": "list",
+        "path": "list/wrap",
+        "title": "列表添加包裹字符",
+        "en": "Wrap"
+      }
+    ],
+    "number": [
+      {
+        "category": "number",
+        "path": "number/arithmetic-sequence",
+        "title": "等差序列",
+        "en": "Arithmetic Sequence"
+      },
+      {
+        "category": "number",
+        "path": "number/byte-converter",
+        "title": "字节单位换算",
+        "en": "Byte Converter"
+      },
+      {
+        "category": "number",
+        "path": "number/generate",
+        "title": "序列数字生成",
+        "en": "Generate"
+      },
+      {
+        "category": "number",
+        "path": "number/generic-calc/area-sphere",
+        "title": "球体表面积",
+        "en": "Sphere surface area"
+      },
+      {
+        "category": "number",
+        "path": "number/generic-calc/cable-voltage-drop",
+        "title": "电线压降计算",
+        "en": "Cable voltage drop"
+      },
+      {
+        "category": "number",
+        "path": "number/generic-calc/ohms-law",
+        "title": "欧姆定律计算",
+        "en": "Ohm’s law"
+      },
+      {
+        "category": "number",
+        "path": "number/generic-calc/slackline-tension",
+        "title": "扁带张力计算",
+        "en": "Slackline tension"
+      },
+      {
+        "category": "number",
+        "path": "number/generic-calc/volume-sphere",
+        "title": "球体体积",
+        "en": "Sphere volume"
+      },
+      {
+        "category": "number",
+        "path": "number/number-to-words",
+        "title": "数字转文字",
+        "en": "Number to Words"
+      },
+      {
+        "category": "number",
+        "path": "number/random-number-generator",
+        "title": "随机数生成器",
+        "en": "Random Number Generator"
+      },
+      {
+        "category": "number",
+        "path": "number/random-port-generator",
+        "title": "随机端口生成器",
+        "en": "Random Port Generator"
+      },
+      {
+        "category": "number",
+        "path": "number/sum",
+        "title": "数字求和",
+        "en": "Sum"
+      }
+    ],
+    "pdf": [
+      {
+        "category": "pdf",
+        "path": "pdf/compress-pdf",
+        "title": "PDF 压缩",
+        "en": "Compress PDF"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/convert-to-pdf",
+        "title": "图片转 PDF",
+        "en": "Images to PDF"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/editor",
+        "title": "PDF编辑器",
+        "en": "PDF Editor"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/extract-image-from-pdf",
+        "title": "提取 PDF 图片",
+        "en": "Extract Images from PDF"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/form-pdf",
+        "title": "PDF 表单制作",
+        "en": "PDF Form Builder"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/merge-pdf",
+        "title": "PDF 合并",
+        "en": "Merge PDF"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/pdf-to-epub",
+        "title": "PDF 转 EPUB",
+        "en": "PDF to EPUB"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/pdf-to-png",
+        "title": "PDF 转 PNG",
+        "en": "PDF to PNG"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/protect-pdf",
+        "title": "保护 PDF",
+        "en": "Protect PDF"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/rotate-pdf",
+        "title": "旋转 PDF",
+        "en": "Rotate PDF"
+      },
+      {
+        "category": "pdf",
+        "path": "pdf/split-pdf",
+        "title": "PDF 拆分",
+        "en": "Split PDF"
+      }
+    ],
+    "png": [
+      {
+        "category": "png",
+        "path": "png/compress-png",
+        "title": "PNG 压缩",
+        "en": "Compress png"
+      },
+      {
+        "category": "png",
+        "path": "png/convert-jgp-to-png",
+        "title": "JPG 转换为 PNG",
+        "en": "Convert JPG to PNG"
+      }
+    ],
+    "string": [
+      {
+        "category": "string",
+        "path": "string/base64",
+        "title": "Base64 编码器/解码器",
+        "en": "Base64 Encoder/Decoder"
+      },
+      {
+        "category": "string",
+        "path": "string/bcrypt",
+        "title": "Bcrypt 哈希",
+        "en": "Bcrypt"
+      },
+      {
+        "category": "string",
+        "path": "string/censor",
+        "title": "文本审查",
+        "en": "Text Censor"
+      },
+      {
+        "category": "string",
+        "path": "string/create-palindrome",
+        "title": "创建回文",
+        "en": "Create palindrome"
+      },
+      {
+        "category": "string",
+        "path": "string/email-extractor",
+        "title": "提取电子邮箱地址",
+        "en": "Email Extractor"
+      },
+      {
+        "category": "string",
+        "path": "string/extract-substring",
+        "title": "提取子字符串",
+        "en": "Extract substring"
+      },
+      {
+        "category": "string",
+        "path": "string/hidden-character-detector",
+        "title": "隐藏字符检测器",
+        "en": "Hidden Character Detector"
+      },
+      {
+        "category": "string",
+        "path": "string/join",
+        "title": "加入文本",
+        "en": "Join Text"
+      },
+      {
+        "category": "string",
+        "path": "string/palindrome",
+        "title": "检测回文",
+        "en": "Palindrome"
+      },
+      {
+        "category": "string",
+        "path": "string/password-generator",
+        "title": "密码生成器",
+        "en": "Password Generator"
+      },
+      {
+        "category": "string",
+        "path": "string/quote",
+        "title": "文字引述者",
+        "en": "Text Quoter"
+      },
+      {
+        "category": "string",
+        "path": "string/randomize-case",
+        "title": "随机化案例",
+        "en": "Randomize case"
+      },
+      {
+        "category": "string",
+        "path": "string/remove-duplicate-lines",
+        "title": "删除重复的行",
+        "en": "Remove duplicate lines"
+      },
+      {
+        "category": "string",
+        "path": "string/repeat",
+        "title": "重复文本",
+        "en": "Repeat Text"
+      },
+      {
+        "category": "string",
+        "path": "string/replacer",
+        "title": "文本替换器",
+        "en": "Text Replacer"
+      },
+      {
+        "category": "string",
+        "path": "string/reverse",
+        "title": "文本反转",
+        "en": "Reverse"
+      },
+      {
+        "category": "string",
+        "path": "string/rot13",
+        "title": "ROT13编码器/解码器",
+        "en": "ROT13 Encoder/Decoder"
+      },
+      {
+        "category": "string",
+        "path": "string/rotate",
+        "title": "旋转文本",
+        "en": "Rotate Text"
+      },
+      {
+        "category": "string",
+        "path": "string/slug-generator",
+        "title": "网址别名生成",
+        "en": "Slug Generator"
+      },
+      {
+        "category": "string",
+        "path": "string/split",
+        "title": "拆分文本",
+        "en": "Split"
+      },
+      {
+        "category": "string",
+        "path": "string/statistics",
+        "title": "文本统计",
+        "en": "Text Statistics"
+      },
+      {
+        "category": "string",
+        "path": "string/table-text-converter",
+        "title": "表格与文本转换",
+        "en": "Table Text Converter"
+      },
+      {
+        "category": "string",
+        "path": "string/text-compare",
+        "title": "文本比较",
+        "en": "Compare Texts"
+      },
+      {
+        "category": "string",
+        "path": "string/to-morse",
+        "title": "字符串到莫尔斯",
+        "en": "String To morse"
+      },
+      {
+        "category": "string",
+        "path": "string/truncate",
+        "title": "截断文本",
+        "en": "Truncate Text"
+      },
+      {
+        "category": "string",
+        "path": "string/unicode",
+        "title": "Unicode 编码器 / 解码器",
+        "en": "Unicode Encoder / Decoder"
+      },
+      {
+        "category": "string",
+        "path": "string/uppercase",
+        "title": "转换为大写",
+        "en": "Convert to Uppercase"
+      },
+      {
+        "category": "string",
+        "path": "string/url-decode-string",
+        "title": "字符串 URL 解码器",
+        "en": "String URL decoder"
+      },
+      {
+        "category": "string",
+        "path": "string/url-editor",
+        "title": "URL 编辑",
+        "en": "URL Editor"
+      },
+      {
+        "category": "string",
+        "path": "string/url-encode-string",
+        "title": "字符串 URL 编码器",
+        "en": "String URL encoder"
+      }
+    ],
+    "time": [
+      {
+        "category": "time",
+        "path": "time/check-leap-years",
+        "title": "检查闰年",
+        "en": "Check Leap Years"
+      },
+      {
+        "category": "time",
+        "path": "time/convert-days-to-hours",
+        "title": "将天数转换为小时数",
+        "en": "Convert Days to Hours"
+      },
+      {
+        "category": "time",
+        "path": "time/convert-hours-to-days",
+        "title": "将小时转换为天",
+        "en": "Convert Hours to Days"
+      },
+      {
+        "category": "time",
+        "path": "time/convert-seconds-to-time",
+        "title": "将秒转换为时间",
+        "en": "Convert Seconds to Time"
+      },
+      {
+        "category": "time",
+        "path": "time/convert-time-to-decimal",
+        "title": "把时间转换至十进制格式",
+        "en": "Convert time to decimal"
+      },
+      {
+        "category": "time",
+        "path": "time/convert-time-to-seconds",
+        "title": "将时间转换为秒",
+        "en": "Convert Time to Seconds"
+      },
+      {
+        "category": "time",
+        "path": "time/convert-unix-to-date",
+        "title": "转换 Unix ↔ 日期",
+        "en": "Convert Unix ↔ Date"
+      },
+      {
+        "category": "time",
+        "path": "time/crontab-guru",
+        "title": "Crontab Guru",
+        "en": "Crontab Guru"
+      },
+      {
+        "category": "time",
+        "path": "time/date-weekday-calculator",
+        "title": "日期星期计算器",
+        "en": "Date Weekday Calculator"
+      },
+      {
+        "category": "time",
+        "path": "time/discord-timestamp",
+        "title": "Discord 时间戳生成器",
+        "en": "Discord Timestamp Generator"
+      },
+      {
+        "category": "time",
+        "path": "time/time-between-dates",
+        "title": "日期间隔时间",
+        "en": "Time Between Dates"
+      },
+      {
+        "category": "time",
+        "path": "time/truncate-clock-time",
+        "title": "截断时钟时间",
+        "en": "Truncate Clock Time"
+      }
+    ],
+    "video": [
+      {
+        "category": "video",
+        "path": "video/add-audio",
+        "title": "视频添加音频",
+        "en": "Add Audio to Video"
+      },
+      {
+        "category": "video",
+        "path": "video/change-speed",
+        "title": "更改视频速度",
+        "en": "Change Video Speed"
+      },
+      {
+        "category": "video",
+        "path": "video/compress",
+        "title": "压缩视频",
+        "en": "Compress Video"
+      },
+      {
+        "category": "video",
+        "path": "video/crop-video",
+        "title": "裁剪视频",
+        "en": "Crop Video"
+      },
+      {
+        "category": "video",
+        "path": "video/flip",
+        "title": "翻转视频",
+        "en": "Flip Video"
+      },
+      {
+        "category": "video",
+        "path": "video/loop",
+        "title": "循环视频",
+        "en": "Loop Video"
+      },
+      {
+        "category": "video",
+        "path": "video/merge-video",
+        "title": "合并视频",
+        "en": "Merge videos"
+      },
+      {
+        "category": "video",
+        "path": "video/resize",
+        "title": "调整视频尺寸",
+        "en": "Resize Video"
+      },
+      {
+        "category": "video",
+        "path": "video/rotate",
+        "title": "旋转视频",
+        "en": "Rotate Video"
+      },
+      {
+        "category": "video",
+        "path": "video/trim",
+        "title": "修剪视频",
+        "en": "Trim Video"
+      }
+    ],
+    "xml": [
+      {
+        "category": "xml",
+        "path": "xml/xml-beautifier",
+        "title": "XML美化器",
+        "en": "XML Beautifier"
+      },
+      {
+        "category": "xml",
+        "path": "xml/xml-validator",
+        "title": "XML验证器",
+        "en": "XML Validator"
+      }
+    ]
+  }
+}
