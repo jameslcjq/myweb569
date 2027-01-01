@@ -1,0 +1,187 @@
+---
+const tools = [
+  { key: 'pdf', label: 'PDF工具', href: 'https://pdf.hujiuxi.top/' },
+  { key: 'table', label: '表格识别', href: 'https://table.hujiuxi.top/' },
+  { key: 'image', label: '图片工具', href: 'https://mazanoke.hujiuxi.top/' },
+  { key: 'toolbox', label: '实用工具', href: 'https://tools.hujiuxi.top/' },
+];
+---
+<section class="school-status" data-school-status aria-label="本校 KVM 状态">
+  <div class="school-prompt" data-prompt>
+    <button type="button" data-connect>查看本校 KVM 状态</button>
+    <span data-message role="status" aria-live="polite"></span>
+  </div>
+  <div data-panel hidden>
+    <div class="school-heading">
+      <strong data-school></strong>
+      <span class="status-chip" data-kvm aria-live="polite"><i aria-hidden="true"></i><span data-kvm-label></span></span>
+      <time data-time></time>
+    </div>
+    <div class="school-tools">
+      {tools.map(({key, label, href}) => (
+        <a class="tool-chip" data-tool={key} href={href} target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i><span>{label}</span><small data-tool-label>待确认</small></a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-school-status]');
+  if (root) {
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const prompt = root.querySelector<HTMLElement>('[data-prompt]')!;
+    const button = root.querySelector<HTMLButtonElement>('[data-connect]')!;
+    const message = root.querySelector<HTMLElement>('[data-message]')!;
+    const school = root.querySelector<HTMLElement>('[data-school]')!;
+    const kvm = root.querySelector<HTMLElement>('[data-kvm]')!;
+    const kvmLabel = root.querySelector<HTMLElement>('[data-kvm-label]')!;
+    const time = root.querySelector<HTMLTimeElement>('[data-time]')!;
+    const links = [...root.querySelectorAll<HTMLElement>('[data-tool]')];
+    const labels: Record<string, string> = { online: 'KVM 在线', partial: 'KVM 部分异常', offline: 'KVM 离线', unknown: 'KVM 待确认' };
+    const endpoint = 'https://school-status.yunbg.vip/api/school-status';
+    const optKey = 'school-status-enabled-v1';
+    let enabled = false, running = false, hiddenForAdmin = false;
+    let permission: PermissionStatus | undefined;
+    let timer: number | undefined;
+    let generation = 0;
+    let activeController: AbortController | undefined;
+    const remember = (value: boolean) => { try { if (value) localStorage.setItem(optKey, '1'); else localStorage.removeItem(optKey); } catch {} };
+    const remembered = () => { try { return localStorage.getItem(optKey) === '1'; } catch { return false; } };
+    function clear(text = '') {
+      panel.hidden = true;
+      school.textContent = '';
+      kvm.dataset.state = 'unknown';
+      kvmLabel.textContent = '';
+      time.textContent = '';
+      time.removeAttribute('datetime');
+      for (const link of links) {
+        link.dataset.state = 'unknown';
+        link.querySelector('[data-tool-label]')!.textContent = '待确认';
+      }
+      prompt.hidden = false;
+      message.textContent = text;
+    }
+    function invalidate(text = '') {
+      generation++;
+      activeController?.abort();
+      clear(text);
+    }
+    function stop() {
+      enabled = false;
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    }
+    const fresh = (value: unknown, maxAge: number): value is number =>
+      typeof value === 'number' && Number.isFinite(value) &&
+      value <= Date.now() / 1000 + 15 && value >= Date.now() / 1000 - maxAge;
+    async function refresh() {
+      if (running || hiddenForAdmin || document.hidden) return;
+      running = true;
+      button.disabled = true;
+      const controller = new AbortController();
+      const currentGeneration = generation;
+      activeController = controller;
+      const timeout = window.setTimeout(() => controller.abort(), 10000);
+      try {
+        const options: RequestInit & { targetAddressSpace?: 'local' } = {
+          mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'error',
+          referrerPolicy: 'no-referrer', targetAddressSpace: 'local', signal: controller.signal,
+        };
+        const response = await fetch(endpoint, options);
+        if (currentGeneration !== generation) return;
+        if (response.status === 204) {
+          clear();
+          root!.hidden = true;
+          hiddenForAdmin = true;
+          stop();
+          // No school or administrator identity is persisted.
+          remember(true);
+          return;
+        }
+        if (!response.ok) throw new Error('unavailable');
+        const info = await response.json();
+        if (currentGeneration !== generation) return;
+        if (info.schema_version !== 1 || typeof info.school !== 'string' || !info.school.trim() ||
+            info.school.length > 80 || !Object.hasOwn(labels, info.kvm_state) || !fresh(info.observed_at, 180) ||
+            !Array.isArray(info.tools)) throw new Error('invalid status');
+        school.textContent = info.school;
+        kvm.dataset.state = info.kvm_state;
+        kvmLabel.textContent = labels[info.kvm_state];
+        const date = new Date(info.observed_at * 1000);
+        time.dateTime = date.toISOString();
+        time.textContent = date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false });
+        for (const link of links) {
+          const matches = info.tools.filter((tool: unknown) => tool && typeof tool === 'object' && 'key' in tool && tool.key === link.dataset.tool);
+          const state = matches.length === 1 && matches[0].state === 'reachable' && fresh(matches[0].checked_at, 360) ? 'reachable' : 'unknown';
+          link.dataset.state = state;
+          link.querySelector('[data-tool-label]')!.textContent = state === 'reachable' ? '入口正常' : '待确认';
+        }
+        prompt.hidden = true;
+        panel.hidden = false;
+        remember(true);
+      } catch {
+        if (currentGeneration !== generation) return;
+        clear('请确认已连接 EasyTier 并允许浏览器访问本地网络。');
+        if (permission?.state === 'denied') { stop(); remember(false); }
+      } finally {
+        window.clearTimeout(timeout);
+        button.disabled = false;
+        running = false;
+        activeController = undefined;
+        if (currentGeneration !== generation && enabled && !document.hidden && navigator.onLine) void refresh();
+      }
+    }
+    function enable() {
+      if (hiddenForAdmin) return;
+      enabled = true;
+      if (timer === undefined) timer = window.setInterval(() => { if (enabled) void refresh(); }, 60000);
+      void refresh();
+    }
+    button.addEventListener('click', () => { message.textContent = '正在查询…'; enable(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) invalidate();
+      else if (enabled) void refresh();
+    });
+    // A network change invalidates the previous school's status immediately.
+    window.addEventListener('offline', () => invalidate('网络暂不可用'));
+    window.addEventListener('online', () => { invalidate(); if (enabled) void refresh(); });
+    const connection = (navigator as Navigator & { connection?: EventTarget }).connection;
+    connection?.addEventListener('change', () => { invalidate(); if (enabled) void refresh(); });
+    async function initialize() {
+      try {
+        permission = await navigator.permissions.query({ name: 'local-network' as PermissionName });
+        permission.addEventListener('change', () => {
+          if (permission?.state === 'denied') { stop(); remember(false); invalidate('浏览器未允许访问本地网络'); }
+          else if (permission?.state === 'granted') enable();
+        });
+        if (permission.state === 'granted') enable();
+        else if (permission.state === 'denied') clear('浏览器未允许访问本地网络');
+      } catch {
+        if (remembered()) enable();
+      }
+    }
+    void initialize();
+  }
+</script>
+<style>
+  .school-status { margin: 0 0 1.1rem; padding: .65rem .9rem; border: 1px solid var(--sl-color-gray-5); border-radius: .85rem; background: var(--sl-color-bg-nav); font-size: .85rem; }
+  .school-status[hidden], .school-status [hidden] { display: none !important; }
+  .school-prompt, .school-heading, .school-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .75rem; }
+  .school-prompt button { color: var(--sl-color-text-accent); border: 0; border-radius: .4rem; background: transparent; padding: .25rem .1rem; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
+  .school-prompt button:disabled { opacity: .65; cursor: wait; }
+  .school-prompt span, time, small { color: var(--sl-color-gray-2); font-size: .75rem; }
+  .school-heading strong { color: var(--sl-color-white); font-size: .95rem; }
+  .school-tools { margin-top: .5rem; }
+  .status-chip, .tool-chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: .6rem; padding: .25rem .55rem; background: var(--sl-color-bg); color: var(--sl-color-text); border: 1px solid var(--sl-color-gray-5); text-decoration: none; white-space: nowrap; }
+  .tool-chip:hover { border-color: var(--sl-color-text-accent); color: var(--sl-color-text-accent); }
+  i { height: .48rem; width: .48rem; background: #8b8d98; border-radius: 50%; flex: 0 0 auto; }
+  [data-state="online"] i, [data-state="reachable"] i { background: #22a06b; }
+  [data-state="partial"] i { background: #de9121; }
+  [data-state="offline"] i { background: #d13b48; }
+  @media (max-width: 520px) {
+    .school-status { padding: .6rem .7rem; }
+    .school-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+    .tool-chip { white-space: normal; flex-wrap: wrap; min-width: 0; font-size: .8rem; }
+    .school-heading { gap: .35rem .5rem; }
+  }
+</style>
