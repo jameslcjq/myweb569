@@ -40,7 +40,6 @@ const groups = [
 ---
 <section class="online-tools-nav" id="online-tools" aria-label="在线办公工具导航">
   <h2 class="home-section-title">在线办公工具</h2>
-  <p class="tool-nav-caption">直接按功能选择，无需先打开软件找菜单。转换后的文件可下载。在线服务器处理仅用于非敏感文件。</p>
   <div class="tool-nav-grid tool-nav-quick">
     {quick.map(t=><a href={t.url} target={t.url.startsWith('https:')?'_blank':undefined} rel={t.url.startsWith('https:')?'noopener noreferrer':undefined}><strong>{t.title}</strong><span>{t.badge}</span></a>)}
   </div>
@@ -55,10 +54,8 @@ const groups = [
       </div>)}
     </details>)}
   </div>
-  <p class="tool-nav-original">原版工具：<a href="https://mazanoke.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Mazanoke</a> · <a href="https://tools.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Omni Tools</a> · <a href="https://pdf.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Stirling-PDF</a> · <a href="https://paperless.hujiuxi.top/" target="_blank" rel="noopener noreferrer">Paperless-ngx</a> · <a href="https://table.hujiuxi.top/" target="_blank" rel="noopener noreferrer">PP-TableMagic</a></p>
 </section>
 <style>
-  .tool-nav-caption,.tool-nav-original {font-size:.85rem;color:var(--sl-color-gray-3);}
   .tool-nav-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:0.9rem 0 1.2rem;}
   .tool-nav-grid a {display:flex;flex-direction:column;justify-content:center;gap:.25rem;padding:.8rem .75rem;border-radius:.6rem;border:1px solid var(--sl-color-gray-5);background:color-mix(in srgb,var(--sl-color-blue-low) 30%,var(--sl-color-black));text-decoration:none;color:var(--sl-color-white);margin:0;min-height:4.25rem;}
   .tool-nav-grid a span {color:var(--sl-color-gray-3);font-size:.73rem;margin:0;}
